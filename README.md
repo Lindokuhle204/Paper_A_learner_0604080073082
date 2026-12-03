@@ -6,6 +6,10 @@ possible errors:
 1. Invalid marks greater than 100
 2. Missing learner name
 
+TASK 1 COMPLETED
+TASK 2 COMPLETED
+TASK 3 COMPLETED
+
 TASK 4 COMPLETED
 
 • Built a Tkinter desktop application named Learner Success Desk.
