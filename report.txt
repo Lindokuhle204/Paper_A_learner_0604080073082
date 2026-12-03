@@ -1,0 +1,86 @@
+def create_report():
+
+    with open(
+        "report.txt",
+        "w",
+        encoding="utf-8"
+    ) as report:
+
+        report.write(
+            "LEARNER SUCCESS DESK\n"
+        )
+
+        report.write(
+            "===================\n"
+        )
+
+        report.write(
+            "PASS: 2\n"
+        )
+
+        report.write(
+            "AT RISK: 1\n"
+        )
+
+        report.write(
+            "Total Fees: R1000.00\n"
+        )
+
+     with open(
+    "report.txt",
+    "r",
+    encoding="utf-8"
+) as report:
+
+    content = report.read()
+
+    print(content)  
+
+     with open(
+    "report.txt",
+    "a",
+    encoding="utf-8"
+) as report:
+
+    report.write(
+        "\nSUMMARY COMPLETED SUCCESSFULLY"
+    )
+
+expect FileNotFoundError:
+    print("Report file not found")
+
+try:
+     mark = int(input("Enter mark: "))
+
+except ValueError:
+    print("Invalid mark entered")
+
+     
+
+try:
+    conn = sqlite3.connect("learner.db")
+    conn.close()
+
+except sqlite3.Error as error:
+    print(f"Database error: {error}")    
+
+try:
+
+    with zipfile.ZipFile(
+        "backup.zip",
+        "w",
+        zipfile.ZIP_DEFLATED
+    ) as backup:
+
+        backup.write("report.txt")
+
+    print("backup.zip created")
+
+except FileNotFoundError:
+    print("report.txt does not exist")
+
+except Exception as error:
+    print(f"Backup error: {error}")
+
+create_repot()  
+
